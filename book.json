@@ -1,0 +1,32 @@
+{
+  "title": "English 12",
+  "apps": "https://jazopw-lab.github.io/englisch-apps/",
+  "units": [
+    {"n": 1, "title": "Society and media", "topics": "Social networks, the internet, consumer behaviour, opinion-forming",
+     "goal": "You can explain how media influence what we think and buy, and judge how reliable a source is.",
+     "modules": [
+       {"id": "m5", "label": "Module 5", "title": "Unsafe by Design?", "kind": "Reading Lab", "text": "Social media harms and fake reviews", "app": "klasse-12/unsafe-by-design/",
+        "aims": ["describe harms that social media can cause", "explain why fake reviews are a problem for consumers"]},
+       {"id": "m6-1", "label": "Module 6 · Part 1", "title": "News in Your Feed", "kind": "Reading Lab", "text": "Instagram as a news source", "app": "klasse-12/news-in-your-feed/",
+        "aims": ["explain why young people get their news from social media", "talk about advantages and risks of news in your feed"],
+        "pdfs": [["Text sheet", "news-in-your-feed/U1_M6_NewsFeeds_Texte.pdf"]], "vocab": "news-in-your-feed/U1_M6_NewsFeeds_Vocab.json"},
+       {"id": "m6-2", "label": "Module 6 · Part 2", "title": "Local News Matters", "kind": "Reading Lab", "text": "Local newspapers against misinformation", "app": "klasse-12/local-news-matters/",
+        "aims": ["explain why local newspapers matter", "follow the line of argument in an opinion column"],
+        "pdfs": [["Text sheet", "local-news-matters/U1_M6_LocalNews_Texte.pdf"]], "vocab": "local-news-matters/U1_M6_LocalNews_Vocab.json"}
+     ]},
+    {"n": 2, "title": "Societal challenges", "topics": "Pluralism, different ways of life, crime, addiction",
+     "goal": "You can discuss reasons for deviant behaviour and compare ways to deal with it.",
+     "modules": [
+       {"id": "m1", "label": "Module 1", "title": "Crime and Deviant Behaviour", "kind": "Research Lab", "text": "One topic, two sources: a text and a visual", "app": "klasse-12/research-crime/",
+        "aims": ["find and assess two sources on a topic", "present your findings to a group"]},
+       {"id": "m2", "label": "Module 2", "title": "Tough on Crime – or Smart on Crime?", "kind": "Reading Lab", "text": "Two texts on youth crime: harsher sentences or prevention", "app": "klasse-12/tough-on-crime/",
+        "aims": ["compare two positions on youth crime", "explain arguments for prevention instead of harsher sentences"],
+        "pdfs": [["Text 1", "tough-on-crime/U2_M2_JuvenileJustice_Texte.pdf"], ["Text 2", "tough-on-crime/U2_M2_YouthDetention_Texte.pdf"]], "vocab": "tough-on-crime/U2_M2_JuvenileJustice_Vocab.json"},
+       {"id": "m3", "label": "Module 3", "title": "Who Commits Youth Crime – and Why?", "kind": "Reading Lab", "text": "A Cambridge study on teenage offenders", "app": "klasse-12/youth-crime/",
+        "aims": ["summarise the findings of a study", "work out the meaning of unknown words"],
+        "pdfs": [["Text sheet", "youth-crime/U2_M3_YouthCrime_Texte.pdf"]], "vocab": "youth-crime/U2_M3_YouthCrime_Vocab.json"}
+     ]},
+    {"n": 3, "title": "Business and the world of work", "topics": "Technological development, structural change, working conditions, unemployment", "modules": []},
+    {"n": 4, "title": "Current events", "topics": "News and developments, updated during the school year", "modules": []}
+  ]
+}
