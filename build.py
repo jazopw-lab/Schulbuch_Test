@@ -26,6 +26,8 @@ def encrypt(title,doc):
     c=re.sub(r'"rememberDurationInDays":\d+','"rememberDurationInDays":60',c)
     return (ROOT/'login-template.html').read_text('utf8').replace('{{TITLE}}',e(title)).replace('{{CONFIG}}',c)
 SCRIPT='''<script>
+// pass the book login on to the Reading Labs (same site), so nobody has to log in twice
+document.querySelectorAll("[data-lab]").forEach(a=>["pointerdown","click"].forEach(ev=>a.addEventListener(ev,()=>{try{for(const k of ["passphrase","expiration"]){const v=localStorage.getItem("book12_"+k);if(v)localStorage.setItem("staticrypt_"+k,v)}}catch(e){}})));
 const PDFS=%s, SET=%s;
 const save=(name,blob)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)};
 document.querySelectorAll("[data-pdf]").forEach(b=>b.onclick=()=>{const p=PDFS[+b.dataset.pdf];save(p[0],new Blob([Uint8Array.from(atob(p[1]),c=>c.charCodeAt(0))],{type:"application/pdf"}))});
@@ -42,7 +44,7 @@ rows=''
 for u in B['units']:
     k=len(u['modules']); soon='' if k else ' soon'; info=f"{k} modules" if k else 'Coming soon'
     rows+=f'<a class="unit{soon}" href="unit-{u["n"]}/"><span class="n">{u["n"]}</span><span><strong>{e(u["title"])}</strong><span>{e(u["topics"])}<br>{info}</span></span></a>'
-write('index.html',page(B['title']+' – digital textbook','',f'<h1>Contents</h1><p class="mute">Choose a unit. You need the class password to open the modules.</p>{rows}<h2>Toolbox</h2><div class="btns"><a class="btn" href="{B["apps"]}vocab-trainer/">Vocab Trainer</a></div>'))
+write('index.html',page(B['title']+' – digital textbook','',f'<h1>Contents</h1><p class="mute">Choose a unit. You enter the class password once. This device then remembers it for 60 days.</p>{rows}<h2>Toolbox</h2><div class="btns"><a class="btn" href="{B["apps"]}vocab-trainer/">Vocab Trainer</a></div>'))
 # units and modules
 for i,u in enumerate(B['units']):
     n=u['n']; mods=u['modules']
@@ -57,7 +59,7 @@ for i,u in enumerate(B['units']):
     for j,m in enumerate(mods):
         pd=m.get('pdfs',[]); V=json.loads((MAT/m['vocab']).read_text('utf8')) if m.get('vocab') else None
         b=f'<nav class="crumb"><a href="../../">Contents</a> › <a href="../">Unit {n}</a> › {e(m["label"])}</nav><h1>{e(m["title"])}</h1><p class="mute">{e(m["text"])}</p>'
-        b+='<div class="goal"><b>In this module you will learn to</b><ul>'+''.join(f'<li>{e(a)}</li>' for a in m['aims'])+f'</ul></div><h2>Work on the text</h2><div class="btns"><a class="btn p" href="{B["apps"]}{m["app"]}">Open the {e(m["kind"])}</a>'
+        b+='<div class="goal"><b>In this module you will learn to</b><ul>'+''.join(f'<li>{e(a)}</li>' for a in m['aims'])+f'</ul></div><h2>Work on the text</h2><div class="btns"><a class="btn p" data-lab href="{B["apps"]}{m["app"]}">Open the {e(m["kind"])}</a>'
         b+=''.join(f'<button class="btn" data-pdf="{q}">{e(l)} (PDF)</button>' for q,(l,_) in enumerate(pd))+'</div>'
         if V:
             b+='<h2>Vocabulary</h2><div class="btns"><button class="btn" id="copy">Copy words</button><button class="btn" id="share">Share file</button>'+f'<a class="btn" href="{B["apps"]}vocab-trainer/">Open the Vocab Trainer</a></div><p id="msg" class="mute" aria-live="polite"></p>'
